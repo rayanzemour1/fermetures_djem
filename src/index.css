@@ -218,9 +218,10 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 section.marques { padding-block: 16px 0; text-align: center; overflow: hidden; }
 .marques h2 { font-size: .95rem !important; font-weight: 600; color: var(--texte-2); margin-bottom: 10px; letter-spacing: 0; }
 .defile { display: flex; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.defile ul { display: flex; flex: none; gap: 10px; padding-right: 10px; animation: defile 38s linear infinite; }
-.defile li { display: grid; place-items: center; min-width: 150px; height: 64px; padding: 0 20px; border-radius: 18px; background: #fff; border: 1px solid var(--contour); color: #1b2250; font-weight: 700; font-size: 1.2rem; }
-.defile img { max-width: 120px; max-height: 36px; }
+.defile ul { display: flex; flex: none; align-items: center; gap: 64px; padding-right: 64px; animation: defile 38s linear infinite; }
+.defile li { display: flex; align-items: center; height: 56px; white-space: nowrap; color: var(--texte-2); font-weight: 700; font-size: 1.5rem; letter-spacing: -.02em; }
+.defile img { max-width: 140px; max-height: 40px; }
+:root[data-theme="sombre"] .defile img { filter: brightness(0) invert(.85); }
 .defile:hover ul { animation-play-state: paused; }
 @keyframes defile { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; } .defile ul[aria-hidden] { display: none; } }
