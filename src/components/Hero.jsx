@@ -55,17 +55,13 @@ export default function Hero() {
               </linearGradient>
             </defs>
             <rect width="500" height="440" fill="url(#ciel)" />
-            <rect y="390" width="500" height="50" fill="#2c3670" />
-            <path d="M40 390 V90 H460 V390" fill="#f4f6ff" opacity=".28" />
-            <g stroke="#2c3670" strokeWidth="10" fill="none">
-              <path d="M40 390 V90 H460 V390" />
-              <path d="M190 90 V390 M310 90 V390" />
+            <circle cx="335" cy="200" r="42" fill="#f4bd55" />
+            <path d="M0 440 V300 H60 V245 H135 V330 H185 V215 H262 V300 H320 V262 H405 V318 H440 V232 H500 V440 Z" fill="#2c3670" />
+            <g fill="#f4bd55">
+              <path d="M78 268h14v18H78zM104 268h14v18h-14zM204 240h14v18h-14zM232 240h14v18h-14zM204 278h14v18h-14zM340 284h14v18h-14zM460 258h14v18h-14z" />
             </g>
-            <path d="M242 250 V290 M258 250 V290" stroke="#f4bd55" strokeWidth="7" strokeLinecap="round" />
-            <path d="M250 140 V390" stroke="#2c3670" strokeWidth="5" />
-            <g fill="#2c3670"><rect x="70" y="300" width="90" height="90" /><rect x="340" y="270" width="90" height="120" /></g>
-            <g fill="#f4bd55"><rect x="86" y="268" width="24" height="32" /><rect x="120" y="280" width="24" height="20" /><circle cx="385" cy="235" r="24" /></g>
           </svg>
+          <div className="battants" aria-hidden="true"><i /><i /></div>
           <div className="coffre" />
           <div className="tablier" />
         </div>

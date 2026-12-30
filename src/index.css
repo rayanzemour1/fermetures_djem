@@ -69,6 +69,16 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 .fenetre { padding: 12px; width: min(400px, 100%); justify-self: center; }
 .baie { position: relative; aspect-ratio: 5 / 4.4; overflow: hidden; border-radius: 16px; background: var(--nuit); }
 .baie svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* fenêtre à deux battants : elle s'ouvre à l'arrivée, derrière le rideau */
+.battants { position: absolute; inset: 8% 0 0; perspective: 900px; border: 10px solid #f8f9ff; box-shadow: inset 0 0 0 2px rgb(44 54 112 / 35%); }
+.battants i { position: absolute; top: 0; bottom: 0; width: 50%; border: 11px solid #f8f9ff; outline: 1px solid rgb(44 54 112 / 45%); outline-offset: -1px;
+  background: linear-gradient(125deg, rgb(255 255 255 / 42%), rgb(255 255 255 / 8%) 42%, rgb(255 255 255 / 26%) 60%, rgb(255 255 255 / 6%)); animation: ouvre 1.8s .7s cubic-bezier(.45, 0, .2, 1) backwards; }
+.battants i::after { content: ""; position: absolute; top: 46%; width: 7px; height: 44px; margin-top: -22px; border-radius: 4px; background: #f4bd55; box-shadow: 0 1px 3px rgb(0 0 0 / 35%); }
+.battants i:first-child { left: 0; transform-origin: left center; transform: rotateY(var(--angle)); --angle: 58deg; }
+.battants i:last-child { right: 0; transform-origin: right center; transform: rotateY(var(--angle)); --angle: -58deg; }
+.battants i:first-child::after { right: -9px; }
+.battants i:last-child::after { left: -9px; }
+@keyframes ouvre { from { transform: rotateY(0); } }
 .coffre { position: absolute; z-index: 2; inset: 0 0 auto; height: 8%; background: linear-gradient(#4a558f, #2c3670); border-bottom: 3px solid var(--or); }
 .tablier { position: absolute; z-index: 1; inset: 8% 0 0; transform: translate3d(0, calc((var(--ferme, 8) - 100) * 1%), 0); will-change: transform;
   background: repeating-linear-gradient(180deg, #f4f6ff 0 3px, #c9cfe8 14px 22px, #7d86b5 23px 25px); border-bottom: 12px solid var(--nuit); }
