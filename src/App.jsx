@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Marques from './components/Marques'
 import Services from './components/Services'
 import WhyUs from './components/WhyUs'
 import Contact from './components/Contact'
@@ -20,6 +21,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Marques />
         <Services choisir={choisir} />
         <WhyUs />
         <Contact service={service} setService={setService} />
