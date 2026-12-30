@@ -224,9 +224,10 @@ section.marques { padding-block: 16px 0; text-align: center; overflow: hidden; }
 :root[data-theme="sombre"] section.marques { background: #eef0f8; border-radius: 22px; margin-top: 14px; --texte-2: #4a5280; }
 /* logos carrés : plus hauts pour rester lisibles */
 .defile li { height: 80px; }
+.defile li img[alt="Hörmann"] { height: 46px; border-radius: 6px; }
 .defile li img[alt="TORMAX"], .defile li:has(img[src*="tormax"]) img { height: 76px; }
-.defile li img[alt="Nice"], .defile li img[alt="Hörmann"], .defile li img[alt="ACM"] { height: 62px; }
-.defile li:has(img[src*="nice"]) img, .defile li:has(img[src*="hormann"]) img, .defile li:has(img[src*="acm"]) img { height: 62px; }
+.defile li img[alt="Nice"], .defile li img[alt="ACM"] { height: 62px; }
+.defile li:has(img[src*="nice"]) img, .defile li:has(img[src*="acm"]) img { height: 62px; }
 .defile:hover ul { animation-play-state: paused; }
 @keyframes defile { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; } .defile ul[aria-hidden] { display: none; } }
