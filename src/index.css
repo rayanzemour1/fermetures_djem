@@ -220,8 +220,9 @@ section.marques { padding-block: 16px 0; text-align: center; overflow: hidden; }
 .defile { display: flex; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .defile ul { display: flex; flex: none; align-items: center; gap: 64px; padding-right: 64px; animation: defile 38s linear infinite; }
 .defile li { display: flex; align-items: center; height: 56px; white-space: nowrap; color: var(--texte-2); font-weight: 700; font-size: 1.5rem; letter-spacing: -.02em; }
-.defile img { height: 34px; width: auto; }
-:root[data-theme="sombre"] .defile img { filter: brightness(0) invert(.85); }
+.defile img { height: var(--haut, 34px); width: auto; max-width: 220px; object-fit: contain; }
+:root[data-theme="sombre"] section.marques { background: #eef0f8; border-radius: 22px; margin-top: 14px; --texte-2: #4a5280; }
+.defile li:has(img[src*="nice"]), .defile li:has(img[src*="tormax"]) { --haut: 44px; }
 .defile:hover ul { animation-play-state: paused; }
 @keyframes defile { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; } .defile ul[aria-hidden] { display: none; } }
