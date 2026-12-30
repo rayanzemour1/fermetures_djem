@@ -19,7 +19,7 @@ const services = [
     icon: Monitor,
     title: 'Fenêtres & Baies',
     choix: 'Fenêtre / Baie vitrée',
-    desc: 'Menuiseries PVC, aluminium ou bois double/triple vitrage. Amélioration thermique et acoustique pour vos locaux.',
+    desc: 'Menuiseries PVC, aluminium ou bois double/triple vitrage. Amélioration thermique et acoustique pour un confort optimal.',
     tags: ['Double vitrage', 'Triple vitrage', 'Isolation', 'PVC / Alu'],
   },
   {
@@ -47,8 +47,8 @@ const services = [
     icon: Zap,
     title: 'Motorisations',
     choix: 'Motorisation',
-    desc: 'Automatisation de tous vos équipements : volets, portails, rideaux. Pilotage à distance, télécommande et application mobile.',
-    tags: ['Pilotage à distance', 'Télécommande', 'App mobile', 'Tous supports'],
+    desc: 'Automatisation de tous vos équipements : volets, portails, rideaux. Intégration domotique, télécommande et application mobile.',
+    tags: ['Domotique', 'Télécommande', 'App mobile', 'Tous supports'],
   },
   {
     icon: Wrench,
@@ -64,7 +64,7 @@ export default function Services({ choisir }) {
     <section id="services" className="page">
       <div className="titre-section">
         <h2>Ce que nous posons et réparons</h2>
-        <p>De l'installation à la motorisation, pour les commerces, les bureaux, les entrepôts et les sites industriels.</p>
+        <p>De l'installation à la motorisation, pour les maisons, les immeubles, les commerces et les sites industriels.</p>
       </div>
       <ul className="mosaique">
         {services.map(({ icon: Icon, title, desc, tags, choix }) => (
