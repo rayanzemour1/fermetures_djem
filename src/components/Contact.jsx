@@ -94,7 +94,7 @@ export default function Contact({ service, setService }) {
         <iframe
           className="carte"
           title="Localisation Fermetures Djem"
-          src="https://www.google.com/maps?q=44+rue+Blaise+Pascal+93600+Aulnay-sous-Bois+France&output=embed"
+          src="https://www.google.com/maps?q=8+avenue+Maurice+Benhamou+93140+Bondy+France&output=embed"
           loading="lazy"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
