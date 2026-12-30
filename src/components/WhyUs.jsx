@@ -29,7 +29,7 @@ const reasons = [
   {
     icon: Zap,
     title: 'Solutions connectées',
-    desc: 'Intégration domotique pour piloter vos fermetures depuis votre smartphone ou assistant vocal (Alexa, Google Home).',
+    desc: 'Pilotez les fermetures de vos locaux à distance, depuis un smartphone.',
   },
 ]
 
@@ -39,7 +39,7 @@ export default function WhyUs() {
       <div>
         <h2>Un seul interlocuteur, du devis à la pose</h2>
         <p className="intro">
-          Nos techniciens sécurisent et embellissent votre maison ou votre commerce, de la simple réparation
+          Nos techniciens sécurisent vos commerces, bureaux et sites industriels, de la simple réparation
           au chantier complet, en adaptant l'approche à vos besoins et à votre budget.
         </p>
         <a className="btn btn-verre mt-8" href="#contact">Prendre contact</a>

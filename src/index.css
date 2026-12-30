@@ -62,19 +62,17 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 @media (max-width: 960px) { .nav, .actions .btn { display: none; } .seul-mobile { display: grid; } }
 
 /* Accueil et volet */
-.piste { height: 190vh; }
-.accueil { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 6vw, 88px); padding-block: 96px 24px; }
-.accueil h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 700; line-height: .98; letter-spacing: -.035em; }
+.accueil { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 6vw, 88px); padding-top: 140px; min-height: min(90vh, 820px); }
+.accueil h1 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); font-weight: 700; line-height: .98; letter-spacing: -.035em; }
 .accueil p { margin-top: 24px; max-width: 46ch; font-size: 1.15rem; color: var(--texte-2); }
 .boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .fenetre { padding: 12px; width: min(400px, 100%); justify-self: center; }
 .baie { position: relative; aspect-ratio: 5 / 4.4; overflow: hidden; border-radius: 16px; background: var(--nuit); }
 .baie svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .coffre { position: absolute; z-index: 2; inset: 0 0 auto; height: 8%; background: linear-gradient(#4a558f, #2c3670); border-bottom: 3px solid var(--or); }
-.tablier { position: absolute; z-index: 1; inset: 8% 0 0; transform: translateY(calc((var(--ferme, 6) - 100) * 1%)); transition: transform .12s linear;
+.tablier { position: absolute; z-index: 1; inset: 8% 0 0; transform: translate3d(0, calc((var(--ferme, 8) - 100) * 1%), 0); will-change: transform;
   background: repeating-linear-gradient(180deg, #f4f6ff 0 3px, #c9cfe8 14px 22px, #7d86b5 23px 25px); border-bottom: 12px solid var(--nuit); }
-@media (max-width: 900px), (max-height: 619px), (prefers-reduced-motion: reduce) { .piste { height: auto; } .accueil { position: static; height: auto; padding-block: 112px 40px; } }
-@media (max-width: 900px) { .accueil { grid-template-columns: 1fr; } .fenetre { width: min(330px, 100%); } }
+@media (max-width: 900px) { .accueil { grid-template-columns: 1fr; padding-top: 112px; } .fenetre { width: min(330px, 100%); } }
 
 /* Services en mosaïque */
 .titre-section { max-width: 640px; margin-bottom: 40px; }

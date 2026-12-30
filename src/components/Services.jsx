@@ -19,7 +19,7 @@ const services = [
     icon: Monitor,
     title: 'Fenêtres & Baies',
     choix: 'Fenêtre / Baie vitrée',
-    desc: 'Menuiseries PVC, aluminium ou bois double/triple vitrage. Amélioration thermique et acoustique pour un confort optimal.',
+    desc: 'Menuiseries PVC, aluminium ou bois double/triple vitrage. Amélioration thermique et acoustique pour vos locaux.',
     tags: ['Double vitrage', 'Triple vitrage', 'Isolation', 'PVC / Alu'],
   },
   {
@@ -33,7 +33,7 @@ const services = [
     icon: Grid3x3,
     title: 'Garde-Corps',
     choix: 'Garde-Corps',
-    desc: 'Garde-corps en aluminium, acier inoxydable ou verre pour balcons, terrasses et escaliers. Design contemporain et sécurité maximale.',
+    desc: 'Garde-corps en aluminium, acier inoxydable ou verre pour terrasses, escaliers, mezzanines et balcons. Design contemporain et sécurité maximale.',
     tags: ['Inox', 'Verre', 'Balcon', 'Terrasse'],
   },
   {
@@ -47,8 +47,8 @@ const services = [
     icon: Zap,
     title: 'Motorisations',
     choix: 'Motorisation',
-    desc: 'Automatisation de tous vos équipements : volets, portails, rideaux. Intégration domotique, télécommande et application mobile.',
-    tags: ['Domotique', 'Télécommande', 'App mobile', 'Tous supports'],
+    desc: 'Automatisation de tous vos équipements : volets, portails, rideaux. Pilotage à distance, télécommande et application mobile.',
+    tags: ['Pilotage à distance', 'Télécommande', 'App mobile', 'Tous supports'],
   },
   {
     icon: Wrench,
@@ -64,7 +64,7 @@ export default function Services({ choisir }) {
     <section id="services" className="page">
       <div className="titre-section">
         <h2>Ce que nous posons et réparons</h2>
-        <p>De l'installation à la motorisation, pour la maison, le commerce et le site industriel.</p>
+        <p>De l'installation à la motorisation, pour les commerces, les bureaux, les entrepôts et les sites industriels.</p>
       </div>
       <ul className="mosaique">
         {services.map(({ icon: Icon, title, desc, tags, choix }) => (

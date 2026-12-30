@@ -18,7 +18,7 @@ const infos = [
 const services = [
   'Volet Roulant', 'Rideau Métallique', 'Fenêtre / Baie vitrée',
   'Portail / Porte de garage', 'Garde-Corps', 'Fermeture Industrielle',
-  'Motorisation', 'Dépannage / SAV',
+  'Motorisation', 'Dépannage / SAV', 'Autre',
 ]
 
 const emptyForm = { name: '', phone: '', email: '', message: '' }
@@ -119,7 +119,7 @@ export default function Contact({ service, setService }) {
               </Field>
             </div>
             <Field id="email" label="Adresse email *" error={errors.email}>
-              <input {...attrs('email')} name="from_email" type="email" autoComplete="email" placeholder="jean@exemple.fr" value={form.email} onChange={handleChange('email')} />
+              <input {...attrs('email')} name="from_email" type="email" autoComplete="email" placeholder="jean@entreprise.fr" value={form.email} onChange={handleChange('email')} />
             </Field>
             <Field id="service" label="Service souhaité *" error={errors.service}>
               <select {...attrs('service')} name="service_type" value={service} onChange={choisirService}>

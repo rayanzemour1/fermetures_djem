@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="page pied-grille">
         <div>
           <span className="logo mb-5"><img src="/logo-rogne.png" alt="Fermetures Djem" /></span>
-          <p>Votre partenaire de confiance pour tous vos projets de fermeture, protection et motorisation.</p>
+          <p>Fermetures, protection et motorisation pour les professionnels.</p>
         </div>
         <div>
           <h4>Services</h4>

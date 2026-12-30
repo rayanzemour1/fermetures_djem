@@ -1,36 +1,44 @@
 import { useEffect, useRef } from 'react'
 
 export default function Hero() {
-  const piste = useRef(null)
   const fenetre = useRef(null)
 
-  // le volet suit le défilement : ouvert en haut de page, fermé quand on descend
+  // le rideau suit le défilement, lissé image par image ; la page, elle, défile normalement
   useEffect(() => {
+    const el = fenetre.current
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let cible = 8, actuel = 8, image = 0
+
+    const dessiner = () => {
+      actuel += (cible - actuel) * (doux ? 0.12 : 1)
+      if (Math.abs(cible - actuel) < 0.05) actuel = cible
+      el.style.setProperty('--ferme', actuel.toFixed(2))
+      image = actuel === cible ? 0 : requestAnimationFrame(dessiner)
+    }
     const suivre = () => {
-      const p = piste.current
-      const collee = window.matchMedia('(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)').matches
-      // grand écran : l'accueil reste en place le temps que le volet descende
-      const course = collee ? p.offsetHeight - window.innerHeight : Math.max(240, fenetre.current.offsetTop - 100)
-      const avance = Math.min(1, Math.max(0, window.scrollY / course))
-      fenetre.current.style.setProperty('--ferme', 6 + avance * 94)
+      // fermé avant que la fenêtre ne quitte l'écran
+      const haut = el.getBoundingClientRect().top + window.scrollY
+      const course = Math.max(220, haut - 40)
+      cible = 8 + Math.min(1, Math.max(0, window.scrollY / course)) * 92
+      if (!image) image = requestAnimationFrame(dessiner)
     }
     suivre()
     window.addEventListener('scroll', suivre, { passive: true })
     window.addEventListener('resize', suivre)
     return () => {
+      cancelAnimationFrame(image)
       window.removeEventListener('scroll', suivre)
       window.removeEventListener('resize', suivre)
     }
   }, [])
 
   return (
-    <section id="accueil" className="piste" ref={piste}>
-      <div className="page accueil">
+    <section id="accueil" className="page accueil">
       <div>
-        <h1>Ouvrez, fermez, dormez tranquille.</h1>
+        <h1>Toutes vos fermetures professionnelles.</h1>
         <p>
-          Fermetures Djem pose, répare et motorise vos volets roulants, rideaux métalliques, fenêtres,
-          portails, garde-corps et fermetures industrielles, en Île-de-France.
+          Fermetures Djem installe, motorise et dépanne les fermetures des commerces, entreprises et sites
+          industriels en Île-de-France : rideaux, volets, portes, portails, fenêtres, garde-corps et barrières.
         </p>
         <div className="boutons">
           <a className="btn btn-or" href="#contact">Demander un devis gratuit</a>
@@ -47,17 +55,20 @@ export default function Hero() {
               </linearGradient>
             </defs>
             <rect width="500" height="440" fill="url(#ciel)" />
-            <circle cx="350" cy="236" r="46" fill="#f4bd55" />
-            <path d="M0 330 V270 L45 238 L90 270 V250 H150 V290 H190 L232 252 L274 290 V232 H330 V285 H385 L420 260 L455 285 V245 H500 V440 H0 Z" fill="#2c3670" />
-            <g fill="#f4bd55"><rect x="30" y="290" width="13" height="17" /><rect x="112" y="270" width="13" height="17" /><rect x="295" y="256" width="13" height="17" /><rect x="470" y="272" width="13" height="17" /></g>
-            <path d="M0 360 H500 M0 440 H500" stroke="#f4f6ff" strokeWidth="9" />
-            <path d={Array.from({ length: 17 }, (_, i) => `M${10 + i * 30} 360 V440`).join(' ')} stroke="#f4f6ff" strokeWidth="4" />
-            <path d="M250 0 V440" stroke="#f4f6ff" strokeWidth="10" />
+            <rect y="390" width="500" height="50" fill="#2c3670" />
+            <path d="M40 390 V90 H460 V390" fill="#f4f6ff" opacity=".28" />
+            <g stroke="#2c3670" strokeWidth="10" fill="none">
+              <path d="M40 390 V90 H460 V390" />
+              <path d="M190 90 V390 M310 90 V390" />
+            </g>
+            <path d="M242 250 V290 M258 250 V290" stroke="#f4bd55" strokeWidth="7" strokeLinecap="round" />
+            <path d="M250 140 V390" stroke="#2c3670" strokeWidth="5" />
+            <g fill="#2c3670"><rect x="70" y="300" width="90" height="90" /><rect x="340" y="270" width="90" height="120" /></g>
+            <g fill="#f4bd55"><rect x="86" y="268" width="24" height="32" /><rect x="120" y="280" width="24" height="20" /><circle cx="385" cy="235" r="24" /></g>
           </svg>
           <div className="coffre" />
           <div className="tablier" />
         </div>
-      </div>
       </div>
     </section>
   )
