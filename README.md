@@ -1,47 +1,35 @@
-# Fermetures Djem – Site Web
+# Fermetures Djem – site web
 
-Site vitrine pour Fermetures Djem, spécialiste en volets roulants, rideaux métalliques, fenêtres, portails, garde-corps, vérandas et motorisations.
-
-## Stack
-
-- **Vite** – bundler ultra-rapide
-- **React 18** – UI déclarative
-- **Tailwind CSS** – styles utilitaires
-- **Lucide React** – icônes SVG
+Site vitrine : volets roulants, rideaux métalliques, fenêtres, portails, garde-corps, fermetures industrielles, motorisation et dépannage.
 
 ## Lancer en local
 
 ```bash
-# 1. Installer les dépendances
 npm install
-
-# 2. Démarrer le serveur de développement
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # version de production dans dist/
 ```
 
-Ouvrez ensuite [http://localhost:5173](http://localhost:5173) dans votre navigateur.
+## Formulaire de devis
 
-## Structure
+Envoi par [EmailJS](https://www.emailjs.com). Variables à définir (fichier `.env` en local, réglages de build Cloudflare en ligne) :
 
 ```
-src/
-├── components/
-│   ├── Header.jsx        # Navigation fixe responsive
-│   ├── Hero.jsx          # Section d'accueil plein écran
-│   ├── Services.jsx      # Grille des 8 services
-│   ├── WhyUs.jsx         # Section "Pourquoi nous choisir"
-│   ├── Realisations.jsx  # Galerie de réalisations
-│   ├── Contact.jsx       # Formulaire de contact + coordonnées
-│   └── Footer.jsx        # Pied de page complet
-├── App.jsx
-├── main.jsx
-└── index.css
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
 ```
 
-## Commandes disponibles
+Champs transmis au modèle : `from_name`, `phone`, `from_email`, `service_type`, `message`.
 
-| Commande | Description |
-|---|---|
-| `npm run dev` | Serveur de développement (hot-reload) |
-| `npm run build` | Build de production dans `dist/` |
-| `npm run preview` | Prévisualiser le build de production |
+## Mise en ligne
+
+Cloudflare Workers Builds publie automatiquement chaque envoi sur la branche de production (`wrangler.jsonc`).
+
+- En-têtes de sécurité : `public/_headers`. Tout nouveau service externe (script, image, API) doit y être autorisé.
+- Si un nom de domaine est ajouté, remplacer l'adresse `workers.dev` dans `index.html`, `public/robots.txt` et `public/sitemap.xml`.
+
+## Contenu
+
+- Logos des marques : `src/assets/marques/<clé>.svg|png|webp` (liste dans `src/components/Marques.jsx`).
+- Logo d'origine : `design/logo-original.png`.

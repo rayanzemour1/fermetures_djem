@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fermetures-djem.sparkling-glitter-701d.workers.dev/sitemap.xml

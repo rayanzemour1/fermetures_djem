@@ -10,15 +10,15 @@ export default function Footer() {
           <p>Fermetures, protection et motorisation pour les particuliers et les professionnels.</p>
         </div>
         <div>
-          <h4>Services</h4>
+          <h3>Services</h3>
           <ul>{services.map((s) => <li key={s}><a href="#services">{s}</a></li>)}</ul>
         </div>
         <div>
-          <h4>Informations</h4>
+          <h3>Informations</h3>
           <ul>{infos.map(([nom, href]) => <li key={nom}><a href={href}>{nom}</a></li>)}</ul>
         </div>
         <div>
-          <h4>Nous joindre</h4>
+          <h3>Nous joindre</h3>
           <ul>
             <li><a href="tel:+33141557046">01 41 55 70 46</a></li>
             <li><a href="mailto:contact@fermeturesdjem.com">contact@fermeturesdjem.com</a></li>

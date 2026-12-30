@@ -139,13 +139,14 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 
 .pied { background: #1b2250; color: #c6cbee; padding-block: 56px 110px; font-size: 14.5px; }
 .pied-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 36px; }
-.pied h4 { color: #fff; font-family: var(--titre); font-size: 1.05rem; margin-bottom: 14px; }
+.pied h3 { color: #fff; font-family: var(--titre); font-size: 1.05rem; margin-bottom: 14px; }
 .pied a:hover { color: var(--or); }
-.pied li { margin-bottom: 7px; }
+.pied li { min-height: 36px; display: flex; align-items: center; }
+.pied li a { display: inline-flex; align-items: center; min-height: 36px; }
+.coordonnees a { display: inline-flex; align-items: center; min-height: 32px; }
 
 /* Barre d'action flottante */
-.barre { position: fixed; z-index: 30; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 999px; width: max-content; max-width: calc(100% - 20px); transition: opacity .3s, translate .3s; }
-.barre.cachee { opacity: 0; translate: -50% 130%; visibility: hidden; transition: opacity .3s, translate .3s, visibility 0s .3s; }
+.barre { position: fixed; z-index: 30; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 999px; width: max-content; max-width: calc(100% - 20px); }
 .barre .btn { padding: 0 18px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -214,7 +215,7 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 .coffre { z-index: 2; }
 
 /* bandeau des marques, visible dès l'arrivée */
-.accueil { min-height: clamp(460px, calc(100vh - 250px), 640px); padding-bottom: 130px; }
+.accueil { min-height: clamp(440px, calc(100vh - 374px), 640px); padding-bottom: 80px; }
 section.marques { padding-block: 16px 0; text-align: center; overflow: hidden; }
 .marques h2 { font-size: .95rem !important; font-weight: 600; color: var(--texte-2); margin-bottom: 10px; letter-spacing: 0; }
 .defile { display: flex; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -228,6 +229,10 @@ section.marques { padding-block: 16px 0; text-align: center; overflow: hidden; }
 .defile li img[alt="TORMAX"], .defile li:has(img[src*="tormax"]) img { height: 76px; }
 .defile li img[alt="Nice"], .defile li img[alt="ACM"] { height: 62px; }
 .defile li:has(img[src*="nice"]) img, .defile li:has(img[src*="acm"]) img { height: 62px; }
-.defile:hover ul { animation-play-state: paused; }
+.defile:hover ul, .defile:focus-visible ul, .defile.arrete ul { animation-play-state: paused; }
+.pause { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--texte-2); }
 @keyframes defile { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; } .defile ul[aria-hidden] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .defile { overflow-x: auto; } .defile ul[aria-hidden] { display: none; } .pause { display: none; } }
+
+/* la barre reste affichée : rien ne doit se cacher dessous au clavier ou au clic sur une ancre */
+html { scroll-padding-bottom: 96px; }
