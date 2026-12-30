@@ -83,23 +83,24 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 
 /* portail coulissant : deux vantaux qui rentrent derrière les piliers */
 .passage { position: absolute; left: 9%; right: 9%; top: 56%; bottom: 8%; overflow: hidden; }
-.passage i { position: absolute; top: 0; bottom: 0; width: 50.3%; border-block: 9px solid #232d66; will-change: transform; animation: coulisse 1.8s .3s cubic-bezier(.45, 0, .2, 1) backwards;
+.passage i { position: absolute; top: 0; bottom: 0; width: 50.3%; border-block: 9px solid #232d66; will-change: transform;
   background: repeating-linear-gradient(90deg, #232d66 0 6px, transparent 6px 19px); }
 .passage i:first-child { left: 0; transform: translate3d(calc((var(--ferme, 8) - 100) * 1%), 0, 0); }
 .passage i:last-child { right: 0; transform: translate3d(calc((100 - var(--ferme, 8)) * 1%), 0, 0); }
 .pilier { position: absolute; left: 0; width: 9%; top: 50%; bottom: 6%; background: #dfe2ee; border-top: 10px solid #232d66; }
 .pilier.droit { left: auto; right: 0; }
-@keyframes coulisse { from { transform: translate3d(0, 0, 0); } }
 
 /* rideau métallique de commerce */
 .enseigne { position: absolute; left: 9%; right: 9%; top: 9%; height: 11%; display: grid; place-items: center; background: #2c3670; color: #f4bd55; font: 700 18px var(--titre); border-radius: 8px 8px 0 0; }
 .rideau { position: absolute; left: 9%; right: 9%; top: 20%; bottom: 10.9%; overflow: hidden; border-inline: 6px solid #6b7299; }
-.lames { position: absolute; inset: 0; transform: translate3d(0, calc((var(--ferme, 8) - 100) * 1%), 0); will-change: transform; border-bottom: 14px solid #4b5276; animation: leve 1.8s .3s cubic-bezier(.45, 0, .2, 1) backwards;
+.lames { position: absolute; inset: 0; transform: translate3d(0, calc((var(--ferme, 8) - 100) * 1%), 0); will-change: transform; border-bottom: 14px solid #4b5276;
   background: repeating-linear-gradient(180deg, #d9dce8 0 5px, #a7adc6 9px, #737a9e 13px 14px); }
 
-.onglets { position: relative; z-index: 1; display: flex; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 16px; background: var(--champ); border: 1px solid var(--contour); }
-.onglets button { flex: 1; min-height: 44px; padding: 4px 6px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.2; transition: background-color .2s; }
-.onglets button[aria-pressed="true"] { background: var(--nuit); color: #fff; }
+/* portail et rideau, plus bas dans la page */
+.avec-scene { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: 40px; }
+.avec-scene .titre-section { margin-bottom: 0; }
+.scene-basse { display: grid; margin-top: 40px; }
+@media (max-width: 900px) { .avec-scene { grid-template-columns: 1fr; } }
 .coffre { position: absolute; z-index: 2; inset: 0 0 auto; height: 8%; background: linear-gradient(#4a558f, #2c3670); border-bottom: 3px solid var(--or); }
 .tablier { position: absolute; z-index: 1; inset: 8% 0 0; transform: translate3d(0, calc((var(--ferme, 8) - 100) * 1%), 0); will-change: transform; animation: leve 1.2s cubic-bezier(.45, 0, .2, 1) backwards;
   background: repeating-linear-gradient(180deg, #f4f6ff 0 3px, #c9cfe8 14px 22px, #7d86b5 23px 25px); border-bottom: 12px solid var(--nuit); }

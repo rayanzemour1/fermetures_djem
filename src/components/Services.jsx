@@ -1,4 +1,5 @@
 import { Layers, Warehouse, Monitor, DoorClosed, Grid3x3, Zap, Wrench } from 'lucide-react'
+import { Cadre, Portail, sOuvre } from './Scenes'
 
 const services = [
   {
@@ -62,9 +63,12 @@ const services = [
 export default function Services({ choisir }) {
   return (
     <section id="services" className="page">
+      <div className="avec-scene">
       <div className="titre-section">
         <h2>Ce que nous posons et réparons</h2>
         <p>De l'installation à la motorisation, pour les maisons, les immeubles, les commerces et les sites industriels.</p>
+      </div>
+        <Cadre calcul={sOuvre} nom="Portail coulissant"><Portail /></Cadre>
       </div>
       <ul className="mosaique">
         {services.map(({ icon: Icon, title, desc, tags, choix }) => (
