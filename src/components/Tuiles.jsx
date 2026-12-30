@@ -1,5 +1,5 @@
 /* Une scène par métier, même dessin pour toutes : mêmes couleurs, même sol, fondues dans la tuile. */
-const Sol = () => <rect className="d" x="-200" y="232" width="800" height="60" />
+const Sol = () => <rect className="d" x="-200" y="232" width="800" height="600" />
 const lames = (x, y, l, n) => Array.from({ length: n }, (_, i) => <rect key={i} className="c lame" x={x} y={y + i * 13} width={l} height="13" />)
 const barreaux = (x, y, n, pas, h) => Array.from({ length: n }, (_, i) => <rect key={i} x={x + i * pas} y={y} width="4" height={h} />)
 

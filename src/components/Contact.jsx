@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser'
 import {
   Phone, Mail, MapPin, Clock, Send, CheckCircle, Loader2,
 } from 'lucide-react'
+import useJouer from './useJouer'
 
 const SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
@@ -25,6 +26,7 @@ const emptyForm = { name: '', phone: '', email: '', message: '' }
 
 export default function Contact({ service, setService }) {
   const formRef = useRef()
+  const fond = useJouer('.store', 0.05)
 
   const [form, setForm]           = useState(emptyForm)
   const [sent, setSent]           = useState(false)
@@ -73,8 +75,9 @@ export default function Contact({ service, setService }) {
   const attrs = (cle) => ({ id: cle, 'aria-invalid': !!errors[cle], 'aria-describedby': errors[cle] ? `${cle}-erreur` : undefined })
 
   return (
-    <section id="contact" className="page deux">
-      <div>
+    <section id="contact" className="page deux" ref={fond}>
+      <div className="store" aria-hidden="true"><i /></div>
+      <div className="givre">
         <h2>Demandez votre devis gratuit</h2>
         <p className="intro">Réponse garantie sous 24h. Devis sur site offert et sans engagement.</p>
         <ul className="coordonnees">

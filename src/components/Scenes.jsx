@@ -43,31 +43,24 @@ const borne = (v) => Math.min(1, Math.max(0, v))
 // accueil : ouvert en haut de page, fermé avant que le cadre ne quitte l'écran
 export const seFerme = (el) => {
   const haut = el.getBoundingClientRect().top + window.scrollY
-  return 8 + borne(window.scrollY / Math.max(220, haut - 40)) * 92
+  return 8 + borne(window.scrollY / Math.max(360, haut + 260)) * 92
 }
 
-function Decor({ children }) {
-  return (
-    <svg viewBox="0 0 500 440" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5b68b0" /><stop offset=".62" stopColor="#aeb6e2" /><stop offset="1" stopColor="#f8e2b4" />
-        </linearGradient>
-      </defs>
-      <rect width="500" height="440" fill="url(#ciel)" />
-      {children}
-    </svg>
-  )
-}
+// immeubles : position, largeur, hauteur
+const ville = [[0, 120, 130], [120, 90, 190], [210, 110, 95], [320, 100, 160], [420, 130, 70], [550, 90, 120], [640, 120, 80], [760, 100, 175], [860, 130, 105], [990, 90, 210], [1080, 160, 140]]
 
 export function Volet() {
   return (
     <>
-      <Decor>
-        <circle cx="335" cy="200" r="42" fill="#f4bd55" />
-        <path d="M0 440 V300 H60 V245 H135 V330 H185 V215 H262 V300 H320 V262 H405 V318 H440 V232 H500 V440 Z" fill="#2c3670" />
-        <path fill="#f4bd55" d="M78 268h14v18H78zM104 268h14v18h-14zM204 240h14v18h-14zM232 240h14v18h-14zM204 278h14v18h-14zM340 284h14v18h-14zM460 258h14v18h-14z" />
-      </Decor>
+      <svg viewBox="0 0 1240 720" preserveAspectRatio="xMidYMax slice">
+        <circle cx="815" cy="505" r="44" fill="#f4bd55" />
+        {ville.map(([x, l, h]) => (
+          <g key={x}>
+            <rect x={x} y={720 - h} width={l} height={h} fill="#2c3670" />
+            {h > 100 && <path fill="#f4bd55" d={`M${x + 22} ${744 - h}h14v18h-14zM${x + 50} ${744 - h}h14v18h-14zM${x + 22} ${782 - h}h14v18h-14z`} />}
+          </g>
+        ))}
+      </svg>
       <div className="battants"><i /><i /></div>
       <div className="coffre" />
       <div className="tablier" />
