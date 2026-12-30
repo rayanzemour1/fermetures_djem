@@ -10,23 +10,13 @@ import Dock from './components/Dock'
 export default function App() {
   const [service, setService] = useState('')
 
-  // reflet : la lumière suit la souris sur la surface survolée
-  const reflet = (e) => {
-    const el = e.target.closest('.verre')
-    if (!el) return
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--x', `${e.clientX - r.left}px`)
-    el.style.setProperty('--y', `${e.clientY - r.top}px`)
-  }
-
   const choisir = (nom) => {
     setService(nom)
     document.querySelector('#contact')?.scrollIntoView()
   }
 
   return (
-    <div onPointerMove={reflet}>
-      <div className="fond" aria-hidden="true"><i /><i /><i /></div>
+    <div>
       <Header />
       <main>
         <Hero />

@@ -1,5 +1,4 @@
 import { ShieldCheck, Clock, Award, Wrench, HeartHandshake, Zap } from 'lucide-react'
-import { Cadre, Rideau, sOuvre } from './Scenes'
 
 const reasons = [
   {
@@ -36,20 +35,12 @@ const reasons = [
 
 export default function WhyUs() {
   return (
-    <section id="pourquoi-nous" className="page deux">
-      <div>
-        <h2>Un seul interlocuteur, du devis à la pose</h2>
-        <p className="intro">
-          Nos techniciens sécurisent votre logement, vos commerces et vos sites, de la simple réparation
-          au chantier complet, en adaptant l'approche à vos besoins et à votre budget.
-        </p>
-        <a className="btn btn-verre mt-8" href="#contact">Prendre contact</a>
-        <div className="scene-basse"><Cadre calcul={sOuvre} nom="Rideau métallique de commerce"><Rideau /></Cadre></div>
-      </div>
-      <ul className="verre raisons">
+    <section id="pourquoi-nous" className="page">
+      <h2 className="titre">Un seul interlocuteur, du devis à la pose.</h2>
+      <ul className="raisons">
         {reasons.map(({ icon: Icon, title, desc }) => (
           <li key={title}>
-            <Icon size={26} />
+            <Icon size={30} strokeWidth={1.6} />
             <h3>{title}</h3>
             <p>{desc}</p>
           </li>

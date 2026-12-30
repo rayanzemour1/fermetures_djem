@@ -46,13 +46,6 @@ export const seFerme = (el) => {
   return 8 + borne(window.scrollY / Math.max(220, haut - 40)) * 92
 }
 
-// plus bas dans la page : fermé quand le cadre arrive, ouvert quand il atteint le milieu de l'écran
-export const sOuvre = (el) => {
-  const { top, height } = el.getBoundingClientRect()
-  const centre = (top + height / 2) / window.innerHeight
-  return 8 + borne((centre - 0.55) / 0.4) * 92
-}
-
 function Decor({ children }) {
   return (
     <svg viewBox="0 0 500 440" preserveAspectRatio="xMidYMid slice">
@@ -78,42 +71,6 @@ export function Volet() {
       <div className="battants"><i /><i /></div>
       <div className="coffre" />
       <div className="tablier" />
-    </>
-  )
-}
-
-export function Portail() {
-  return (
-    <>
-      <Decor>
-        <circle cx="390" cy="90" r="34" fill="#f4bd55" />
-        <path d="M110 330 V190 L250 100 L390 190 V330 Z" fill="#f4f6ff" />
-        <path d="M95 198 L250 98 L405 198" fill="none" stroke="#2c3670" strokeWidth="18" />
-        <path d="M225 330 V255 H275 V330 Z" fill="#2c3670" />
-        <path fill="#f4bd55" d="M145 225h48v42h-48zM307 225h48v42h-48z" />
-        <rect y="330" width="500" height="110" fill="#8f97bd" />
-        <path d="M225 330 L150 440 H350 L275 330 Z" fill="#c9cde0" />
-      </Decor>
-      <div className="passage"><i /><i /></div>
-      <div className="pilier" /><div className="pilier droit" />
-    </>
-  )
-}
-
-export function Rideau() {
-  return (
-    <>
-      <Decor>
-        <rect width="500" height="440" fill="#e9ebf5" />
-        <rect y="392" width="500" height="48" fill="#8f97bd" />
-        <rect x="45" y="100" width="410" height="292" fill="#fdf0d2" />
-        <path d="M45 225 H190 M45 305 H190 M310 225 H455 M310 305 H455" stroke="#2c3670" strokeWidth="6" />
-        <path fill="#2c3670" d="M65 188h26v34H65zM105 198h40v24h-40zM70 270h50v32H70zM135 262h30v40h-30zM335 195h44v27h-44zM395 185h28v37h-28zM345 275h24v27h-24zM385 265h48v37h-48z" />
-        <path d="M200 392 V150 H300 V392" fill="none" stroke="#2c3670" strokeWidth="10" />
-        <path d="M282 260 V292" stroke="#f4bd55" strokeWidth="8" strokeLinecap="round" />
-      </Decor>
-      <div className="enseigne">Ouvert</div>
-      <div className="rideau"><div className="lames" /></div>
     </>
   )
 }
