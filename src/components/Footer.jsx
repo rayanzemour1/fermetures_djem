@@ -28,6 +28,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="page mt-10">© {new Date().getFullYear()} Fermetures Djem. Tous droits réservés.</p>
+      <p className="page legales"><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Politique de confidentialité</a></p>
     </footer>
   )
 }

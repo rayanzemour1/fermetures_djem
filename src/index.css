@@ -236,3 +236,5 @@ section.marques { padding-block: 16px 0; text-align: center; overflow: hidden; }
 
 /* la barre reste affichée : rien ne doit se cacher dessous au clavier ou au clic sur une ancre */
 html { scroll-padding-bottom: 96px; }
+.legales { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.legales a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-underline-offset: 4px; }

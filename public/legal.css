@@ -1,0 +1,6 @@
+body { margin: 0; font: 16px/1.65 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #1b2250; background: #fff; }
+header, main { max-width: 720px; margin: 0 auto; padding: 24px 20px; }
+header img { height: 56px; }
+h1 { font-size: 2rem; line-height: 1.2; }
+h2 { font-size: 1.15rem; margin-top: 32px; }
+a { color: #3b4796; }
