@@ -1,86 +1,58 @@
-import { useState } from 'react'
-import { Menu, X, Phone } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Menu, X, Phone, Sun, Moon } from 'lucide-react'
 
-const navLinks = [
-  { label: 'Accueil',       href: '#accueil' },
-  { label: 'Services',      href: '#services' },
-  { label: 'Pourquoi nous', href: '#pourquoi-nous' },
-  { label: 'Contact',       href: '#contact' },
+const liens = [
+  ['Accueil', '#accueil'],
+  ['Services', '#services'],
+  ['Pourquoi nous', '#pourquoi-nous'],
+  ['Contact', '#contact'],
 ]
 
-export default function Header() {
-  const [open, setOpen] = useState(false)
+const themeInitial = () => {
+  try {
+    const choisi = localStorage.getItem('theme')
+    if (choisi) return choisi
+  } catch { /* stockage refusé : on suit le système */ }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'
+}
 
-  const handleNav = (href) => {
-    setOpen(false)
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+export default function Header() {
+  const [ouvert, setOuvert] = useState(false)
+  const [theme, setTheme] = useState(themeInitial)
+  const [goutte, setGoutte] = useState({ opacity: 0 })
+
+  useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
+
+  const basculer = () => {
+    const suivant = theme === 'sombre' ? 'clair' : 'sombre'
+    setTheme(suivant)
+    try { localStorage.setItem('theme', suivant) } catch { /* choix non gardé */ }
   }
+  const viser = (e) => setGoutte({ left: e.currentTarget.offsetLeft, width: e.currentTarget.offsetWidth, opacity: 1 })
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-
-          {/* Logo exact */}
-          <a href="#accueil" onClick={() => handleNav('#accueil')}>
-            <img src="/logo.png" alt="Fermetures Djem" className="h-14 w-auto" />
-          </a>
-
-          {/* Navigation desktop */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNav(link.href)}
-                className="text-[#000957] hover:text-[#FFB200] font-semibold transition-colors duration-200 text-sm tracking-wide"
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* Bouton appel */}
-          <a
-            href="tel:+33141557046"
-            className="hidden md:flex items-center gap-2 bg-[#000957] hover:bg-[#000740] text-white font-semibold px-4 py-2.5 rounded-lg transition-colors duration-200 text-sm"
-          >
-            <Phone size={16} />
-            Appeler
-          </a>
-
-          {/* Burger mobile */}
-          <button
-            className="md:hidden text-[#000957] p-2"
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-          >
-            {open ? <X size={24} /> : <Menu size={24} />}
+    <header className="entete flou">
+      <div className="entete-ligne">
+        <a className="logo" href="#accueil"><img src="/logo-rogne.png" alt="Fermetures Djem" /></a>
+        <nav className="nav" onMouseLeave={() => setGoutte((g) => ({ ...g, opacity: 0 }))}>
+          <span className="goutte" style={goutte} aria-hidden="true" />
+          {liens.map(([nom, href]) => <a key={href} href={href} onMouseEnter={viser} onFocus={viser}>{nom}</a>)}
+        </nav>
+        <div className="actions">
+          <button className="rond" onClick={basculer} aria-label={theme === 'sombre' ? 'Passer en thème clair' : 'Passer en thème sombre'}>
+            {theme === 'sombre' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <a className="btn btn-or" href="tel:+33141557046"><Phone size={17} />Appeler</a>
+          <button className="rond seul-mobile" onClick={() => setOuvert(!ouvert)} aria-label="Menu" aria-expanded={ouvert}>
+            {ouvert ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
-
-      {/* Menu mobile */}
-      {open && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-lg">
-          <div className="px-4 py-4 space-y-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNav(link.href)}
-                className="block w-full text-left text-[#000957] hover:text-[#FFB200] font-semibold py-3 px-4 rounded-lg hover:bg-slate-50 transition-colors duration-200"
-              >
-                {link.label}
-              </button>
-            ))}
-            <a
-              href="tel:+33141557046"
-              className="flex items-center gap-2 mt-4 bg-[#000957] text-white font-semibold px-4 py-3 rounded-lg justify-center"
-            >
-              <Phone size={16} />
-              Appeler maintenant
-            </a>
-          </div>
-        </div>
+      {ouvert && (
+        <nav className="menu-mobile seul-mobile">
+          {liens.map(([nom, href]) => <a key={href} href={href} onClick={() => setOuvert(false)}>{nom}</a>)}
+          <a href="tel:+33141557046"><Phone size={17} className="inline mr-2" />Appeler maintenant</a>
+        </nav>
       )}
     </header>
   )

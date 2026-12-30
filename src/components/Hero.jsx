@@ -1,71 +1,63 @@
-import { ArrowDown, Wrench } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 
 export default function Hero() {
+  const piste = useRef(null)
+  const fenetre = useRef(null)
+
+  // le volet suit le défilement : ouvert en haut de page, fermé quand on descend
+  useEffect(() => {
+    const suivre = () => {
+      const p = piste.current
+      const collee = window.matchMedia('(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)').matches
+      // grand écran : l'accueil reste en place le temps que le volet descende
+      const course = collee ? p.offsetHeight - window.innerHeight : Math.max(240, fenetre.current.offsetTop - 100)
+      const avance = Math.min(1, Math.max(0, window.scrollY / course))
+      fenetre.current.style.setProperty('--ferme', 6 + avance * 94)
+    }
+    suivre()
+    window.addEventListener('scroll', suivre, { passive: true })
+    window.addEventListener('resize', suivre)
+    return () => {
+      window.removeEventListener('scroll', suivre)
+      window.removeEventListener('resize', suivre)
+    }
+  }, [])
+
   return (
-    <section
-      id="accueil"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-800" />
-
-      {/* Decorative grid */}
-      <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.3) 39px, rgba(255,255,255,.3) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.3) 39px, rgba(255,255,255,.3) 40px)',
-        }}
-      />
-
-      {/* Gold accent bar */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600" />
-
-      {/* Floating shapes */}
-      <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-1/4 w-48 h-48 bg-gold-500/5 rounded-full blur-3xl" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
-        <div className="text-center">
-          {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
-            Fermetures{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600">
-              Djem
-            </span>
-          </h1>
-
-          <p className="text-xl md:text-2xl text-slate-300 font-light max-w-3xl mx-auto mb-4">
-            Volets roulants · Rideaux métalliques · Fenêtres · Portails
-          </p>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
-            Garde-corps · Fermetures industrielles · Motorisations — Pose, réparation et dépannage
-            par des professionnels certifiés.
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-              className="btn-primary text-base px-8 py-4"
-            >
-              <Wrench size={18} />
-              Demander un devis gratuit
-            </a>
-            <a
-              href="#services"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' }) }}
-              className="btn-outline text-base px-8 py-4"
-            >
-              Découvrir nos services
-            </a>
-          </div>
+    <section id="accueil" className="piste" ref={piste}>
+      <div className="page accueil">
+      <div>
+        <h1>Ouvrez, fermez, dormez tranquille.</h1>
+        <p>
+          Fermetures Djem pose, répare et motorise vos volets roulants, rideaux métalliques, fenêtres,
+          portails, garde-corps et fermetures industrielles, en Île-de-France.
+        </p>
+        <div className="boutons">
+          <a className="btn btn-or" href="#contact">Demander un devis gratuit</a>
+          <a className="btn btn-verre" href="#services">Découvrir nos services</a>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-slate-400">
-        <ArrowDown size={24} />
+      <div className="verre fenetre" ref={fenetre}>
+        <div className="baie">
+          <svg viewBox="0 0 500 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#5b68b0" /><stop offset=".62" stopColor="#aeb6e2" /><stop offset="1" stopColor="#f8e2b4" />
+              </linearGradient>
+            </defs>
+            <rect width="500" height="440" fill="url(#ciel)" />
+            <circle cx="350" cy="236" r="46" fill="#f4bd55" />
+            <path d="M0 330 V270 L45 238 L90 270 V250 H150 V290 H190 L232 252 L274 290 V232 H330 V285 H385 L420 260 L455 285 V245 H500 V440 H0 Z" fill="#2c3670" />
+            <g fill="#f4bd55"><rect x="30" y="290" width="13" height="17" /><rect x="112" y="270" width="13" height="17" /><rect x="295" y="256" width="13" height="17" /><rect x="470" y="272" width="13" height="17" /></g>
+            <path d="M0 360 H500 M0 440 H500" stroke="#f4f6ff" strokeWidth="9" />
+            <path d={Array.from({ length: 17 }, (_, i) => `M${10 + i * 30} 360 V440`).join(' ')} stroke="#f4f6ff" strokeWidth="4" />
+            <path d="M250 0 V440" stroke="#f4f6ff" strokeWidth="10" />
+          </svg>
+          <div className="coffre" />
+          <div className="tablier" />
+        </div>
+      </div>
       </div>
     </section>
   )
