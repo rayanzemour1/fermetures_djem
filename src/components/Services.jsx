@@ -55,7 +55,7 @@ const services = [
     icon: Wrench,
     title: 'Dépannage & SAV',
     desc: 'Intervention rapide pour tous vos dépannages. Remplacement de lames, moteurs, ressorts et systèmes de verrouillage.',
-    tags: ['7j/7', 'Urgence', 'Toutes marques', 'Garantie'],
+    tags: ['Urgence', 'Toutes marques', 'Garantie'],
     color: 'from-orange-500 to-orange-700',
   },
 ]

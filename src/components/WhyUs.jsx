@@ -7,7 +7,7 @@ const reasons = [
   {
     icon: Award,
     title: 'Expertise reconnue',
-    desc: 'Plus de 15 ans d\'expérience dans le secteur de la fermeture. Nos techniciens sont certifiés et formés aux dernières technologies.',
+    desc: 'Des spécialistes de la fermeture : nos techniciens sont certifiés et formés aux dernières technologies.',
   },
   {
     icon: ShieldCheck,

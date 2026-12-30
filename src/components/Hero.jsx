@@ -38,7 +38,7 @@ export default function Hero() {
             Volets roulants · Rideaux métalliques · Fenêtres · Portails
           </p>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
-            Garde-corps · Vérandas · Motorisations — Pose, réparation et dépannage
+            Garde-corps · Fermetures industrielles · Motorisations — Pose, réparation et dépannage
             par des professionnels certifiés.
           </p>
 

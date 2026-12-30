@@ -17,7 +17,7 @@ const infos = [
 
 const services = [
   'Volet Roulant', 'Rideau Métallique', 'Fenêtre / Baie vitrée',
-  'Portail / Porte de garage', 'Garde-Corps', 'Véranda / Pergola',
+  'Portail / Porte de garage', 'Garde-Corps', 'Fermeture Industrielle',
   'Motorisation', 'Dépannage / SAV',
 ]
 

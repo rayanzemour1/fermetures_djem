@@ -41,7 +41,7 @@ export default function Header() {
 
           {/* Bouton appel */}
           <a
-            href="tel:+33600000000"
+            href="tel:+33141557046"
             className="hidden md:flex items-center gap-2 bg-[#000957] hover:bg-[#000740] text-white font-semibold px-4 py-2.5 rounded-lg transition-colors duration-200 text-sm"
           >
             <Phone size={16} />
@@ -73,7 +73,7 @@ export default function Header() {
               </button>
             ))}
             <a
-              href="tel:+33600000000"
+              href="tel:+33141557046"
               className="flex items-center gap-2 mt-4 bg-[#000957] text-white font-semibold px-4 py-3 rounded-lg justify-center"
             >
               <Phone size={16} />

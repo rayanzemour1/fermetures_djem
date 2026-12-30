@@ -1,5 +1,11 @@
 import { Phone, Mail, MapPin } from 'lucide-react'
 
+const targets = {
+  'À propos': '#pourquoi-nous',
+  'Devis gratuit': '#contact',
+  'Urgences 7j/7': 'tel:+33141557046',
+}
+
 const links = {
   Services: [
     'Volets Roulants',
@@ -7,13 +13,12 @@ const links = {
     'Fenêtres & Baies',
     'Portails & Portes',
     'Garde-Corps',
-    'Vérandas & Pergolas',
+    'Fermetures Industrielles',
     'Motorisations',
     'Dépannage & SAV',
   ],
   'Informations': [
     'À propos',
-    'Réalisations',
     'Devis gratuit',
     'Urgences 7j/7',
   ],
@@ -35,7 +40,7 @@ export default function Footer() {
               </div>
               <p className="text-sm text-slate-400 leading-relaxed mb-6">
                 Votre partenaire de confiance pour tous vos projets de fermeture,
-                protection et motorisation depuis 2008.
+                protection et motorisation.
               </p>
               <div className="space-y-2 text-sm">
                 <a href="tel:+33141557046" className="flex items-center gap-2 hover:text-gold-400 transition-colors">
@@ -61,8 +66,7 @@ export default function Footer() {
                   {items.map((item) => (
                     <li key={item}>
                       <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
+                        href={targets[item] ?? '#services'}
                         className="text-sm text-slate-400 hover:text-gold-400 transition-colors"
                       >
                         {item}
@@ -80,7 +84,7 @@ export default function Footer() {
                 Problème urgent ? Notre équipe intervient 7j/7 pour vous dépanner rapidement.
               </p>
               <a
-                href="tel:+33123456789"
+                href="tel:+33141557046"
                 className="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-white text-sm font-semibold px-4 py-3 rounded-lg transition-colors w-full justify-center"
               >
                 <Phone size={15} />
