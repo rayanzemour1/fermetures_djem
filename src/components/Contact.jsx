@@ -21,9 +21,9 @@ const services = [
   'Motorisation', 'Dépannage / SAV',
 ]
 
-const emptyForm = { name: '', phone: '', email: '', service: '', message: '' }
+const emptyForm = { name: '', phone: '', email: '', message: '' }
 
-export default function Contact() {
+export default function Contact({ service, setService }) {
   const formRef = useRef()
 
   const [form, setForm]           = useState(emptyForm)
@@ -37,7 +37,7 @@ export default function Contact() {
     if (!form.name.trim())    e.name    = 'Champ obligatoire'
     if (!form.phone.trim())   e.phone   = 'Champ obligatoire'
     if (!form.email.trim())   e.email   = 'Champ obligatoire'
-    if (!form.service)        e.service = 'Veuillez choisir un service'
+    if (!service)             e.service = 'Veuillez choisir un service'
     if (!form.message.trim()) e.message = 'Champ obligatoire'
     return e
   }
@@ -60,146 +60,100 @@ export default function Contact() {
     }
   }
 
+  const choisirService = (e) => {
+    setService(e.target.value)
+    setErrors((err) => ({ ...err, service: undefined }))
+  }
+
   const handleChange = (field) => (e) => {
     setForm((f) => ({ ...f, [field]: e.target.value }))
     setErrors((err) => ({ ...err, [field]: undefined }))
   }
 
+  const attrs = (cle) => ({ id: cle, 'aria-invalid': !!errors[cle], 'aria-describedby': errors[cle] ? `${cle}-erreur` : undefined })
+
   return (
-    <section id="contact" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">
-            Contactez-nous
-          </p>
-          <h2 className="section-title">Demandez votre devis gratuit</h2>
-          <p className="section-subtitle mx-auto text-center">
-            Réponse garantie sous 24h. Devis sur site offert et sans engagement.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-5 gap-12 items-start">
-          {/* Infos */}
-          <div className="lg:col-span-2 space-y-6">
-            {infos.map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="flex items-start gap-4">
-                <div className="w-11 h-11 bg-gold-500/10 rounded-xl flex items-center justify-center shrink-0">
-                  <Icon size={20} className="text-gold-500" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-400 uppercase tracking-wide">{label}</p>
-                  {href
-                    ? <a href={href} className="text-dark-800 font-medium hover:text-gold-500 transition-colors">{value}</a>
-                    : <p className="text-dark-800 font-medium">{value}</p>}
-                </div>
+    <section id="contact" className="page deux">
+      <div>
+        <h2>Demandez votre devis gratuit</h2>
+        <p className="intro">Réponse garantie sous 24h. Devis sur site offert et sans engagement.</p>
+        <ul className="coordonnees">
+          {infos.map(({ icon: Icon, label, value, href }) => (
+            <li key={label}>
+              <span className="rond"><Icon size={19} /></span>
+              <div>
+                <small>{label}</small>
+                {href ? <a href={href}><b>{value}</b></a> : <b>{value}</b>}
               </div>
-            ))}
-            <div className="mt-6 rounded-2xl overflow-hidden border border-slate-200 h-52">
-              <iframe
-                title="Localisation Fermetures Djem"
-                src="https://www.google.com/maps?q=8+avenue+Maurice+Benhamou+93140+Bondy+France&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            </li>
+          ))}
+        </ul>
+        <iframe
+          className="carte"
+          title="Localisation Fermetures Djem"
+          src="https://www.google.com/maps?q=8+avenue+Maurice+Benhamou+93140+Bondy+France&output=embed"
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+
+      <div className="verre">
+        {sent ? (
+          <div className="envoye" role="status">
+            <CheckCircle size={56} />
+            <h3 className="text-2xl font-bold">Demande envoyée</h3>
+            <p>Merci pour votre demande. Nous vous recontactons dans les 24 heures.</p>
+            <button className="btn btn-verre" onClick={() => { setSent(false); setForm(emptyForm); setService('') }}>
+              Envoyer une autre demande
+            </button>
+          </div>
+        ) : (
+          <form ref={formRef} onSubmit={handleSubmit} className="formulaire">
+            <div className="rang">
+              <Field id="name" label="Nom complet *" error={errors.name}>
+                <input {...attrs('name')} name="from_name" autoComplete="name" placeholder="Jean Dupont" value={form.name} onChange={handleChange('name')} />
+              </Field>
+              <Field id="phone" label="Téléphone *" error={errors.phone}>
+                <input {...attrs('phone')} name="phone" type="tel" autoComplete="tel" placeholder="06 00 00 00 00" value={form.phone} onChange={handleChange('phone')} />
+              </Field>
             </div>
-          </div>
+            <Field id="email" label="Adresse email *" error={errors.email}>
+              <input {...attrs('email')} name="from_email" type="email" autoComplete="email" placeholder="jean@exemple.fr" value={form.email} onChange={handleChange('email')} />
+            </Field>
+            <Field id="service" label="Service souhaité *" error={errors.service}>
+              <select {...attrs('service')} name="service_type" value={service} onChange={choisirService}>
+                <option value="">Choisissez un service</option>
+                {services.map((s) => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </Field>
+            <Field id="message" label="Votre message *" error={errors.message}>
+              <textarea {...attrs('message')} name="message" rows={5} placeholder="Décrivez votre projet ou votre problème" value={form.message} onChange={handleChange('message')} />
+            </Field>
 
-          {/* Formulaire */}
-          <div className="lg:col-span-3">
-            {sent ? (
-              <div className="flex flex-col items-center justify-center py-16 text-center">
-                <CheckCircle size={56} className="text-emerald-500 mb-4" />
-                <h3 className="text-2xl font-bold text-dark-800 mb-2">Demande envoyée !</h3>
-                <p className="text-slate-500">
-                  Merci pour votre demande. Nous vous recontactons dans les 24 heures.
-                </p>
-                <button
-                  onClick={() => { setSent(false); setForm(emptyForm) }}
-                  className="mt-6 text-gold-500 hover:underline text-sm font-medium"
-                >
-                  Envoyer une autre demande
-                </button>
-              </div>
-            ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <Field label="Nom complet *" error={errors.name}>
-                    <input name="from_name" type="text" placeholder="Jean Dupont"
-                      value={form.name} onChange={handleChange('name')}
-                      className={inputClass(errors.name)} />
-                  </Field>
-                  <Field label="Téléphone *" error={errors.phone}>
-                    <input name="phone" type="tel" placeholder="06 00 00 00 00"
-                      value={form.phone} onChange={handleChange('phone')}
-                      className={inputClass(errors.phone)} />
-                  </Field>
-                </div>
+            {sendError && <p className="alerte" role="alert">{sendError}</p>}
 
-                <Field label="Adresse email *" error={errors.email}>
-                  <input name="from_email" type="email" placeholder="jean@exemple.fr"
-                    value={form.email} onChange={handleChange('email')}
-                    className={inputClass(errors.email)} />
-                </Field>
-
-                <Field label="Service souhaité *" error={errors.service}>
-                  <select name="service_type" value={form.service} onChange={handleChange('service')}
-                    className={inputClass(errors.service)}>
-                    <option value="">-- Choisissez un service --</option>
-                    {services.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                </Field>
-
-                <Field label="Votre message *" error={errors.message}>
-                  <textarea name="message" rows={4} placeholder="Décrivez votre projet ou votre problème..."
-                    value={form.message} onChange={handleChange('message')}
-                    className={inputClass(errors.message) + ' resize-none'} />
-                </Field>
-
-                {sendError && (
-                  <p className="text-red-500 text-sm bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-                    {sendError}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="btn-primary w-full justify-center py-4 disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {sending
-                    ? <><Loader2 size={18} className="animate-spin" /> Envoi en cours…</>
-                    : <><Send size={18} /> Envoyer ma demande</>}
-                </button>
-
-                <p className="text-xs text-slate-400 text-center">
-                  En soumettant ce formulaire, vous acceptez que vos données soient utilisées
-                  uniquement pour répondre à votre demande.
-                </p>
-              </form>
-            )}
-          </div>
-        </div>
+            <button type="submit" disabled={sending} className="btn btn-or">
+              {sending
+                ? <><Loader2 size={18} className="animate-spin" />Envoi en cours…</>
+                : <><Send size={18} />Envoyer ma demande</>}
+            </button>
+            <p className="mention">
+              En soumettant ce formulaire, vous acceptez que vos données soient utilisées uniquement pour répondre à votre demande.
+            </p>
+          </form>
+        )}
       </div>
     </section>
   )
 }
 
-function inputClass(error) {
-  return `w-full rounded-xl border px-4 py-3 text-dark-800 placeholder-slate-400 outline-none transition-all duration-200 focus:ring-2 focus:ring-gold-400 ${
-    error ? 'border-red-400 bg-red-50' : 'border-slate-200 bg-slate-50 focus:border-gold-400 focus:bg-white'
-  }`
-}
-
-function Field({ label, error, children }) {
+function Field({ id, label, error, children }) {
   return (
-    <div>
-      <label className="block text-sm font-medium text-slate-600 mb-1.5">{label}</label>
+    <div className="champ">
+      <label htmlFor={id}>{label}</label>
       {children}
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+      {error && <span id={`${id}-erreur`}>{error}</span>}
     </div>
   )
 }
